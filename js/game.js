@@ -1479,6 +1479,8 @@
 
   let focus = { x: 50, y: 50, scale: 1, center: null };
   let focusSettle = 0;
+  let cameraMoving = false;
+  let cameraMoveTimer = 0;
   let pan = { x: 0, y: 0 };
   let sway = 0;
   let walking = false;
@@ -1509,6 +1511,7 @@
     } else {
       camera.style.transition = "opacity 0.45s ease, transform 0.75s ease";
       paintCamera();
+      markCameraMoving(800);
     }
     paintCakeHint();
     if (!instant && onFloor && moved) window.CabinAudio.boards(scale > from ? 3 : 2);
@@ -1524,6 +1527,14 @@
     setFocus(x, y, scale, center);
   }
 
+  function markCameraMoving(ms) {
+    cameraMoving = true;
+    window.clearTimeout(cameraMoveTimer);
+    cameraMoveTimer = window.setTimeout(() => {
+      cameraMoving = false;
+    }, ms);
+  }
+
   function zoomOutFromHere() {
     const x = focus.x;
     const y = focus.y;
@@ -1536,6 +1547,7 @@
       paintCamera();
       camera.offsetHeight;
       camera.style.transition = "opacity 0.45s ease";
+      cameraMoving = false;
     }, reduced ? 40 : 820);
   }
 
@@ -1550,7 +1562,7 @@
   }
 
   function parallax(event) {
-    if (reduced || walking || focus.scale > 1.02 || document.body.classList.contains("watching")) return;
+    if (reduced || walking || cameraMoving || busy || cameraHold || focus.scale > 1.02 || document.body.classList.contains("watching")) return;
     const rect = stage.getBoundingClientRect();
     pan.x = ((event.clientX - rect.left) / rect.width - 0.5) * -12;
     pan.y = ((event.clientY - rect.top) / rect.height - 0.5) * -8;
