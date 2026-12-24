@@ -22,6 +22,7 @@
 html, body {
   margin: 0;
   height: 100%;
+  height: 100dvh;
   background: #07101c;
   color: #f4e4c8;
   overflow: hidden;
@@ -40,6 +41,7 @@ button, p { font: inherit; color: inherit; }
 
 #app {
   height: 100%;
+  height: 100dvh;
   display: grid;
   place-items: center;
 }
@@ -47,11 +49,19 @@ button, p { font: inherit; color: inherit; }
 #stage {
   position: relative;
   width: min(100vw, calc(100vh * 16 / 9));
+  width: min(100vw, calc(100dvh * 16 / 9));
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  overflow: clip;
   background: #07101c;
   user-select: none;
   -webkit-user-select: none;
+  touch-action: none;
+}
+
+#world {
+  position: absolute;
+  inset: 0;
 }
 
 body[data-mode="inside"] #stage,
@@ -1010,6 +1020,7 @@ body.watching #eject {
 
 #letter-stamp {
   align-self: flex-end;
+  flex-shrink: 0;
   width: 124px;
   height: 124px;
   margin: 0.2em 2% 0 0;
@@ -1081,6 +1092,89 @@ body.watching #eject {
 }
 
 #letter-sign.slot { opacity: 0.55; }
+
+#tv.screen {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  opacity: 1;
+}
+
+body.watching #tv.screen {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-aspect-ratio: 16 / 9) {
+  #app { display: block; }
+
+  #stage {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #world {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    flex: 0 0 auto;
+  }
+
+  #intro { padding: 4%; }
+
+  #intro-card {
+    width: min(88%, 420px);
+    padding: 16px 14px 14px;
+  }
+
+  #box {
+    left: 3%;
+    right: 3%;
+    bottom: 3%;
+    min-height: 16%;
+    padding: 10px 12px 14px;
+  }
+
+  #line { font-size: 15px; }
+
+  #hand { top: 58px; }
+
+  #letter-paper {
+    height: auto;
+    width: min(92%, calc(90dvh * 3 / 4));
+    max-width: 92%;
+    max-height: 90dvh;
+  }
+
+  #letter-ink {
+    top: 18%;
+    bottom: 16%;
+  }
+
+  #letter-title {
+    margin-bottom: 0.7em;
+    font-size: 26px;
+  }
+
+  #letter-body { margin-bottom: 0.6em; }
+  #letter-body p { font-size: 20px; }
+  #letter-sign { font-size: 22px; }
+
+  #letter-stamp {
+    width: 72px;
+    height: 72px;
+  }
+}
 
 body.reading .hotspot[data-id="letter"] .tag,
 body.reading .hotspot[data-id="letter"].hint::after { opacity: 0; }

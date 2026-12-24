@@ -82,6 +82,7 @@
   const letterBodyEl = document.getElementById("letter-body");
   const letterSignEl = document.getElementById("letter-sign");
   const letterPaper = document.getElementById("letter-paper");
+  const tallView = window.matchMedia("(max-aspect-ratio: 16 / 9)");
 
   const age = Number(CFG.age) || 24;
   tapeNum.textContent = String(age);
@@ -589,6 +590,7 @@
     cancelSpeech();
     box.hidden = true;
     document.body.classList.add("watching");
+    parkTv(true);
     setFocus(50, 50, 1);
     window.CabinAudio.duckMusic(true);
     window.CabinAudio.clunk();
@@ -699,6 +701,7 @@
     player.pause();
     player.classList.remove("show");
     document.body.classList.remove("watching");
+    parkTv(false);
     if (player.src) {
       player.removeAttribute("src");
       player.load();
@@ -1536,6 +1539,16 @@
     }, reduced ? 40 : 820);
   }
 
+  function parkTv(watching) {
+    if (watching && tallView.matches) {
+      if (tv.parentElement !== stage) stage.appendChild(tv);
+      tv.classList.add("screen");
+      return;
+    }
+    tv.classList.remove("screen");
+    if (tv.parentElement !== camera) camera.appendChild(tv);
+  }
+
   function parallax(event) {
     if (reduced || walking || focus.scale > 1.02 || document.body.classList.contains("watching")) return;
     const rect = stage.getBoundingClientRect();
@@ -1634,6 +1647,7 @@
       sizeCanvas(embers);
       sizeCanvas(flames);
       sizeCanvas(party);
+      if (document.body.classList.contains("watching")) parkTv(true);
     });
     if (DEBUG) document.body.classList.add("debug");
   }
