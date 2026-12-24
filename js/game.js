@@ -386,10 +386,15 @@
     await wait(reduced ? 200 : 480);
   }
 
-  const ARRIVE_SCALE = 0.9;
+  const ARRIVE_SCALE = 0.74;
+  const DOOR_WALK_SCALE = 1.34;
 
-  function setArriveStart() {
-    focus = { x: 50, y: 50, scale: ARRIVE_SCALE, center: null };
+  function doorFocus() {
+    return { x: 50, y: 62 };
+  }
+
+  function setWalkFocus(point, scale) {
+    focus = { x: point.x, y: point.y, scale: scale, center: { x: point.x, y: point.y } };
     pan = { x: 0, y: 0 };
     sway = 0;
     camera.style.transition = "none";
@@ -397,18 +402,18 @@
     camera.offsetHeight;
   }
 
-  async function walkThrough() {
+  async function walkThrough(fromScale, toScale, point) {
     walking = true;
     const steps = reduced ? 3 : 7;
-    const startScale = focus.scale;
+    setWalkFocus(point, fromScale);
     for (let i = 0; i < steps; i++) {
       const dir = i % 2 === 0 ? -1 : 1;
-      const nextScale = startScale + (1 - startScale) * ((i + 1) / steps);
+      const nextScale = fromScale + (toScale - fromScale) * ((i + 1) / steps);
       window.CabinAudio.step();
       if (!reduced) {
         sway = dir * 2.6;
         pan = { x: dir * 48, y: 18 };
-        focus.scale = startScale + (1 - startScale) * ((i + 0.55) / steps);
+        focus.scale = fromScale + (toScale - fromScale) * ((i + 0.55) / steps);
         camera.style.transition = "transform 0.16s ease-in";
         paintCamera();
         await wait(FAST ? 50 : 170);
@@ -424,7 +429,10 @@
     }
     sway = 0;
     pan = { x: 0, y: 0 };
-    focus = { x: 50, y: 50, scale: 1, center: null };
+    focus.scale = toScale;
+    if (toScale === 1 && point.x === 50 && point.y === 50) {
+      focus = { x: 50, y: 50, scale: 1, center: null };
+    }
     camera.style.transition = "opacity 0.45s ease, transform 0.35s ease";
     paintCamera();
     walking = false;
@@ -437,10 +445,11 @@
       window.CabinAudio.knock();
       say(["The latch gives. It was left that way."]);
       await wait(FAST ? 160 : 520);
+      if (!reduced) await walkThrough(1, DOOR_WALK_SCALE, doorFocus());
       await fadeTo("assets/interior.jpg", "inside", () => {
-        if (!reduced) setArriveStart();
+        if (!reduced) setWalkFocus({ x: 50, y: 50 }, ARRIVE_SCALE);
       });
-      await walkThrough();
+      if (!reduced) await walkThrough(ARRIVE_SCALE, 1, { x: 50, y: 50 });
     } else {
       await fadeTo("assets/interior.jpg", "inside");
     }
