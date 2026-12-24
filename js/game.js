@@ -386,8 +386,8 @@
     await wait(reduced ? 200 : 480);
   }
 
-  const ARRIVE_SCALE = 0.74;
-  const DOOR_WALK_SCALE = 1.34;
+  const ARRIVE_SCALE = 0.58;
+  const DOOR_WALK_SCALE = 1.42;
 
   function doorFocus() {
     return { x: 50, y: 62 };
@@ -404,27 +404,27 @@
 
   async function walkThrough(fromScale, toScale, point) {
     walking = true;
-    const steps = reduced ? 3 : 7;
+    const steps = reduced ? 3 : 6;
     setWalkFocus(point, fromScale);
     for (let i = 0; i < steps; i++) {
       const dir = i % 2 === 0 ? -1 : 1;
       const nextScale = fromScale + (toScale - fromScale) * ((i + 1) / steps);
       window.CabinAudio.step();
       if (!reduced) {
-        sway = dir * 2.6;
-        pan = { x: dir * 48, y: 18 };
-        focus.scale = fromScale + (toScale - fromScale) * ((i + 0.55) / steps);
-        camera.style.transition = "transform 0.16s ease-in";
+        sway = dir * 2.8;
+        pan = { x: dir * 42, y: 16 };
+        focus.scale = fromScale + (toScale - fromScale) * ((i + 0.5) / steps);
+        camera.style.transition = "transform 0.12s ease-in";
         paintCamera();
-        await wait(FAST ? 50 : 170);
-        sway = dir * 0.7;
-        pan = { x: dir * 12, y: -10 };
+        await wait(FAST ? 40 : 115);
+        sway = dir * 0.6;
+        pan = { x: dir * 10, y: -8 };
         focus.scale = nextScale;
-        camera.style.transition = "transform 0.2s ease-out";
+        camera.style.transition = "transform 0.14s ease-out";
         paintCamera();
-        await wait(FAST ? 40 : 190);
+        await wait(FAST ? 30 : 125);
       } else {
-        await wait(160);
+        await wait(120);
       }
     }
     sway = 0;
@@ -444,7 +444,7 @@
     if (!jump) {
       window.CabinAudio.knock();
       say(["The latch gives. It was left that way."]);
-      await wait(FAST ? 160 : 520);
+      await wait(FAST ? 120 : 280);
       if (!reduced) await walkThrough(1, DOOR_WALK_SCALE, doorFocus());
       await fadeTo("assets/interior.jpg", "inside", () => {
         if (!reduced) setWalkFocus({ x: 50, y: 50 }, ARRIVE_SCALE);
