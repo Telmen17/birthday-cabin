@@ -402,34 +402,6 @@
     camera.offsetHeight;
   }
 
-  async function walkShake() {
-    walking = true;
-    const steps = reduced ? 3 : 6;
-    for (let i = 0; i < steps; i++) {
-      const dir = i % 2 === 0 ? -1 : 1;
-      window.CabinAudio.step();
-      if (!reduced) {
-        sway = dir * 3.1;
-        pan = { x: dir * 46, y: 14 };
-        camera.style.transition = "transform 0.12s ease-in";
-        paintCamera();
-        await wait(FAST ? 40 : 120);
-        sway = dir * 0.7;
-        pan = { x: dir * 12, y: -8 };
-        camera.style.transition = "transform 0.14s ease-out";
-        paintCamera();
-        await wait(FAST ? 30 : 130);
-      } else {
-        await wait(120);
-      }
-    }
-    sway = 0;
-    pan = { x: 0, y: 0 };
-    camera.style.transition = "transform 0.16s ease-out";
-    paintCamera();
-    walking = false;
-  }
-
   async function walkThrough(fromScale, toScale, point) {
     walking = true;
     const steps = reduced ? 3 : 6;
@@ -473,16 +445,7 @@
       window.CabinAudio.knock();
       say(["The latch gives. It was left that way."]);
       await wait(FAST ? 120 : 280);
-      if (!reduced) {
-        await walkShake();
-        const door = doorFocus();
-        setWalkFocus(door, 1);
-        focus.scale = DOOR_WALK_SCALE;
-        camera.style.transition = "transform 0.7s ease-in";
-        paintCamera();
-        markCameraMoving(740);
-        await wait(FAST ? 220 : 720);
-      }
+      if (!reduced) await walkThrough(1, DOOR_WALK_SCALE, doorFocus());
       await fadeTo("assets/interior.jpg", "inside", () => {
         if (!reduced) setWalkFocus({ x: 50, y: 50 }, ARRIVE_SCALE);
       });
