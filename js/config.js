@@ -28,9 +28,11 @@ window.CABIN = {
   letterStamp: "24",
   letterSign: "From Telmen, your best buddy.",
   letter: [
-    "Twenty-four looks good on you.",
-    "Some people went a long way around the world to say it out loud.",
-    "I put them on a tape, so you'd sit still and let it land.",
-    "The fire is paid for. Stay as long as you want.",
+    "Happy Birthday to you bro.",
+    "I can't believe we are in our 20s, almost to the point of reaching 1/4th of our lives.",
+    "Thanks for being my friend and being a part of my childhood bro.",
+    "We still have crazy adventures and dad lore and unc stories to make up ahead.",
+    "I made a video for you, put the cassette in the tv and watch it.",
+    "Cheers mate!",
   ],
 };
