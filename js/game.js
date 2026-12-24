@@ -386,20 +386,35 @@
     await wait(reduced ? 200 : 480);
   }
 
+  const ARRIVE_SCALE = 0.9;
+
+  function setArriveStart() {
+    focus = { x: 50, y: 50, scale: ARRIVE_SCALE, center: null };
+    pan = { x: 0, y: 0 };
+    sway = 0;
+    camera.style.transition = "none";
+    paintCamera();
+    camera.offsetHeight;
+  }
+
   async function walkThrough() {
     walking = true;
     const steps = reduced ? 3 : 7;
+    const startScale = focus.scale;
     for (let i = 0; i < steps; i++) {
       const dir = i % 2 === 0 ? -1 : 1;
+      const nextScale = startScale + (1 - startScale) * ((i + 1) / steps);
       window.CabinAudio.step();
       if (!reduced) {
         sway = dir * 2.6;
         pan = { x: dir * 48, y: 18 };
+        focus.scale = startScale + (1 - startScale) * ((i + 0.55) / steps);
         camera.style.transition = "transform 0.16s ease-in";
         paintCamera();
         await wait(FAST ? 50 : 170);
         sway = dir * 0.7;
         pan = { x: dir * 12, y: -10 };
+        focus.scale = nextScale;
         camera.style.transition = "transform 0.2s ease-out";
         paintCamera();
         await wait(FAST ? 40 : 190);
@@ -409,7 +424,8 @@
     }
     sway = 0;
     pan = { x: 0, y: 0 };
-    camera.style.transition = "opacity 0.45s ease, transform 0.45s ease";
+    focus = { x: 50, y: 50, scale: 1, center: null };
+    camera.style.transition = "opacity 0.45s ease, transform 0.35s ease";
     paintCamera();
     walking = false;
   }
@@ -421,10 +437,10 @@
       window.CabinAudio.knock();
       say(["The latch gives. It was left that way."]);
       await wait(FAST ? 160 : 520);
-      const stride = walkThrough();
-      await wait(FAST ? 120 : 420);
-      await fadeTo("assets/interior.jpg", "inside");
-      await stride;
+      await fadeTo("assets/interior.jpg", "inside", () => {
+        if (!reduced) setArriveStart();
+      });
+      await walkThrough();
     } else {
       await fadeTo("assets/interior.jpg", "inside");
     }
