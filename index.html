@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07101c">
+  <title>Come in from the cold</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mode="outside">
+  <div id="app">
+    <div id="stage">
+      <div id="camera">
+        <img id="scene" alt="A cabin in the snow at night" draggable="false">
+        <div id="glow"></div>
+        <canvas id="flames"></canvas>
+        <canvas id="embers"></canvas>
+        <div id="dim"></div>
+        <button id="jersey" type="button" hidden aria-label="Yellow shirt, Nuune, number 9">
+          <img id="jersey-img" alt="" draggable="false">
+          <span class="tag">shirt</span>
+        </button>
+        <button id="photo" type="button" hidden aria-label="Framed photo of friends">
+          <img id="photo-img" alt="" draggable="false">
+          <span class="tag">closer</span>
+        </button>
+        <button id="ball" type="button" hidden aria-label="Volleyball">
+          <img id="ball-img" alt="" draggable="false">
+          <span class="tag">ball</span>
+        </button>
+        <button id="tape-wrap" type="button" hidden aria-label="Pick up the tape">
+          <img id="tape" alt="" draggable="false">
+          <b id="tape-num">24</b>
+          <span class="tag">tape</span>
+        </button>
+        <div id="snow-clip"><canvas id="snow"></canvas></div>
+        <div id="tv" aria-hidden="true">
+          <div id="tv-glass">
+            <video id="player" playsinline preload="auto"></video>
+            <div id="bars"></div>
+            <canvas id="noise"></canvas>
+            <div id="slate"></div>
+            <div id="scanlines"></div>
+            <div id="tracking"></div>
+            <div id="osd">
+              <span id="osd-mode">&#9654; PLAY</span>
+              <span id="osd-time">0:00:00</span>
+            </div>
+          </div>
+          <button id="eject" type="button">eject</button>
+        </div>
+        <div id="hotspots"></div>
+      </div>
+      <canvas id="party"></canvas>
+      <div id="wish-flash" aria-hidden="true"></div>
+      <div id="letter-sheet" hidden>
+        <div id="letter-paper" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+          <div id="letter-ink">
+            <h2 id="letter-title"></h2>
+            <div id="letter-body"></div>
+            <p id="letter-sign"></p>
+            <div id="letter-stamp" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <div id="box" hidden>
+        <div id="who">CABIN</div>
+        <p id="line"></p>
+        <div id="caret" aria-hidden="true">&#9660;</div>
+      </div>
+      <div id="hand" hidden>
+        <img id="hand-tape" alt="">
+        <span>in hand</span>
+      </div>
+      <div id="intro" hidden>
+        <div id="intro-card">
+          <div id="intro-lights" aria-hidden="true"></div>
+          <p id="intro-kicker"></p>
+          <h1 id="intro-title"></h1>
+          <p id="intro-name" hidden></p>
+          <p id="intro-line"></p>
+          <p id="intro-from" hidden></p>
+          <button id="intro-go" type="button">Come in</button>
+        </div>
+      </div>
+    </div>
+    <button id="back" type="button" hidden aria-label="step back">
+      <svg viewBox="0 0 13 9" aria-hidden="true">
+        <path fill="currentColor" d="M4 0h1v1H4zM3 1h2v1H3zM2 2h3v1H2zM1 3h12v1H1zM0 4h13v1H0zM1 5h12v1H1zM2 6h3v1H2zM3 7h2v1H3zM4 8h1v1H4z"/>
+      </svg>
+    </button>
+    <button id="mute" type="button" aria-pressed="false">sound</button>
+    <div id="boot">lighting the stove&#8230;</div>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

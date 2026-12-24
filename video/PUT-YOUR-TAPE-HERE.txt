@@ -1,0 +1,4 @@
+Save the birthday video in this folder and name it birthday.mp4
+
+The VCR plays that file. You can also drag the video onto the cabin page.
+Until the file is here, the deck plays a short title card so you can rehearse the whole visit.
