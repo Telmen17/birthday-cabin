@@ -387,7 +387,7 @@
   }
 
   const ARRIVE_SCALE = 0.58;
-  const DOOR_WALK_SCALE = 1.22;
+  const DOOR_WALK_SCALE = 1.38;
 
   function doorFocus() {
     return { x: 50, y: 62 };
